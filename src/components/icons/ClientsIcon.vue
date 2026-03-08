@@ -7,8 +7,8 @@
          viewBox="0 0 24 24" 
          stroke-width="1.5" 
          stroke="currentColor"
-         width="30" 
-         height="30">
+         width="20" 
+         height="20">
             <path stroke-linecap="round" 
                   stroke-linejoin="round" 
                   d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 

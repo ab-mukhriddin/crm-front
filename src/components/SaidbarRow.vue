@@ -6,7 +6,7 @@ import SettingsIcon from './icons/SettingsIcon.vue';
 import MenuIcon from './icons/MenuIcon.vue';
 import { ref } from 'vue';
 
-const isCollapsed = ref(true)
+const isCollapsed = ref(false)
 
 const toggleMenu = () => {
   isCollapsed.value = !isCollapsed.value
@@ -14,72 +14,75 @@ const toggleMenu = () => {
 </script>
 
 <template>
-    <div class="sidebar d-flex flex-column vh-100"
+    <div class="sidebar d-flex flex-column vh-100 shadow"
                  :class="{ collapsed: isCollapsed }" 
                  style="background-color: #fff;">
 
-                <div class="navbar-brand border-bottom ps-5 py-3">
-                    <span v-if="isCollapsed" class="fs-3 text-primary">Kadirov</span> 
-                    <span class="fs-3 text-primary"> Inc</span>
+                <div class="navbar-brand border-bottom py-3"
+                     :class="isCollapsed ? 'text-center' : 'ps-5'">
+                    <span v-if="!isCollapsed" class="text-primary fontsize18px">Kadirov</span> 
+                    <span class="text-primary fontsize18px"> Inc</span>
                 </div>
 
                 <!-- Foydalanuvchi kartasi -->
                 <div class="d-flex align-items-center my-5"
-                    :class="!isCollapsed ? 'justify-content-center' : 'justify-content-start ms-5'">
+                    :class="isCollapsed ? 'justify-content-center' : 'justify-content-start ps-5'">
                     
                         <img src="./../../public/image/1.png" 
                          class="rounded-circle" 
                          alt="..." 
-                         style="width:60px; height:60px; object-fit:cover;">
-                    <div v-if="isCollapsed" class="ms-3">
-                        <span class="d-inline-block text-truncate" style="max-width: 160px;">
+                         style="width:46px; height:46px; object-fit:cover;">
+                    <div v-if="!isCollapsed" class="ms-3">
+                        <span class="d-inline-block text-truncate fontsize14px poppins-medium" style="max-width: 130px;">
                             Kahramonov Kahramon
                         </span>
-                        <span class="d-inline-block text-truncate text-muted" style="max-width: 160px;"> 
+                        <span class="d-inline-block text-truncate text-muted fontsize11px" style="max-width: 130px;"> 
                             abuurakhimov_mukhriddin@gmail.com
                         </span>
                     </div>
                 </div>
                 <!-- Navigatsiya -->
-                <ul class="navbar-nav px-5">
+                <ul class="navbar-nav fontsize13px"
+                    :class="isCollapsed ? 'px-0' : 'ps-5'">
                     <li class="nav-item">
                         <a href="" class="nav-link d-flex align-items-center"
-                                    :class="!isCollapsed ? 'justify-content-center' : 'justify-content-start'">
+                                    :class="isCollapsed ? 'justify-content-center' : 'justify-content-start'">
                             <UsersIcon />
-                            <span v-if="isCollapsed" class="ms-2">Foydalanuvchilar</span> 
+                            <span v-if="!isCollapsed" class="ms-2">Foydalanuvchilar</span> 
                     </a>
                     </li>
                     <li>
                         <a href="" class="nav-link d-flex align-items-center"
-                                    :class="!isCollapsed ? 'justify-content-center' : 'justify-content-start'">
+                                    :class="isCollapsed ? 'justify-content-center' : 'justify-content-start'">
                             <CompaniesIcon />
-                            <span v-if="isCollapsed" class="ms-2">Kompaniyalar</span> 
+                            <span v-if="!isCollapsed" class="ms-2">Kompaniyalar</span> 
                     </a>
                     </li>
                     <li class="">
                         <a href="" class="nav-link d-flex align-items-center"
-                                    :class="!isCollapsed ? 'justify-content-center' : 'justify-content-start'">
+                                    :class="isCollapsed ? 'justify-content-center' : 'justify-content-start'">
                             <ClientsIcon />
-                            <span v-if="isCollapsed" class="ms-2">Mijozlar</span>
+                            <span v-if="!isCollapsed" class="ms-2">Mijozlar</span>
                     </a>
                     </li>
                     <li class="">
                         <a href="" class="nav-link d-flex align-items-center"
-                                    :class="!isCollapsed ? 'justify-content-center' : 'justify-content-start'">
+                                    :class="isCollapsed ? 'justify-content-center' : 'justify-content-start'">
                             <SettingsIcon />
-                            <span v-if="isCollapsed" class="ms-2">Sozlamalar</span> 
+                            <span v-if="!isCollapsed" class="ms-2">Sozlamalar</span> 
                     </a>
                     </li>
                 </ul>
 
                 <!-- Menyu ochish yopish-->
-                <div class="mt-auto px-5 pb-4">
+                <div class="mt-auto pb-4"
+                     :class="isCollapsed ? 'px-0' : 'ps-5'">
                     
                         <a href="" class="nav-link d-flex align-items-center"
-                                   :class="!isCollapsed ? 'justify-content-center' : 'justify-content-start'"
+                                   :class="isCollapsed ? 'justify-content-center' : 'justify-content-start'"
                         @click.prevent="toggleMenu">
                         <MenuIcon />
-                        <span v-if="isCollapsed" class="ms-2">Menyuni yopish</span> 
+                        <span v-if="!isCollapsed" class="ms-2 fontsize11px">Menyuni yopish</span> 
                     </a> 
                     
                 </div>
@@ -88,12 +91,5 @@ const toggleMenu = () => {
 </template>
 
 <style scoped>
-    .sidebar{
-        max-width:300px;
-        transition:0.3s;
-    }
 
-    .sidebar.collapsed{
-        min-width: 70px;
-    }
 </style>
