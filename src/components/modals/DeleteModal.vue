@@ -1,0 +1,52 @@
+<script setup>
+
+</script>
+
+<template>
+    <div class="modal fade" 
+         id="deleteModal"  
+         tabindex="-1" 
+         aria-hidden="true"> 
+        <div class="modal-dialog" >
+            <div class="modal-content rounded-0">
+                <div class="modal-body">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-12 col-sm-6">
+                                <span class="poppins-regular" style="font-size: 15px;">Rostan ham o’chirilsinmi ?</span>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <button type="button" 
+                                        class="btn rounded-0 p-0" 
+                                        style="background-color: rgb(46, 212, 122); 
+                                               color: #fff;
+                                               width: 94px;
+                                               height: 30px;
+                                               font-size: 15px;">
+                                    <span>Ha</span>
+                                </button>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <button  type="button" 
+                                         class="btn rounded-0 p-0" 
+                                         data-bs-dismiss="modal" 
+                                         aria-label="Close"
+                                         style="background-color: red; 
+                                                color: #fff;
+                                                width: 94px;
+                                                height: 30px;
+                                                font-size: 15px;">
+                                    <span class="align-items-start">Yo’q</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<style scoped>
+
+</style>

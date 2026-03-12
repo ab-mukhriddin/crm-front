@@ -24,9 +24,7 @@ defineProps({
 
 <template>
     <div class="row ms-3">
-        <div class="col-12 ps-3">
-            Kompaniya: Hammasi
-        </div>
+        
         <div class="col-3 ps-3">
             <SearchInput input-type="txt" :placeholder="searchName" />
         </div>

@@ -45,25 +45,25 @@ const toggleMenu = () => {
                 <ul class="navbar-nav fontsize13px"
                     :class="isCollapsed ? 'px-0' : 'ps-5'">
                     <li class="nav-item">
-                        <a href="" class="nav-link d-flex align-items-center"
+                        <router-link to="/users" class="nav-link d-flex align-items-center"
                                     :class="isCollapsed ? 'justify-content-center' : 'justify-content-start'">
                             <UsersIcon />
                             <span v-if="!isCollapsed" class="ms-2">Foydalanuvchilar</span> 
-                    </a>
+                        </router-link>
                     </li>
                     <li>
-                        <a href="" class="nav-link d-flex align-items-center"
+                        <router-link to="/companies" class="nav-link d-flex align-items-center"
                                     :class="isCollapsed ? 'justify-content-center' : 'justify-content-start'">
                             <CompaniesIcon />
                             <span v-if="!isCollapsed" class="ms-2">Kompaniyalar</span> 
-                    </a>
+                        </router-link>
                     </li>
                     <li class="">
-                        <a href="" class="nav-link d-flex align-items-center"
+                        <router-link to="/clients" class="nav-link d-flex align-items-center"
                                     :class="isCollapsed ? 'justify-content-center' : 'justify-content-start'">
                             <ClientsIcon />
                             <span v-if="!isCollapsed" class="ms-2">Mijozlar</span>
-                    </a>
+                        </router-link>
                     </li>
                     <li class="">
                         <a href="" class="nav-link d-flex align-items-center"

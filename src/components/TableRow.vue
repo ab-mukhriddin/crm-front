@@ -56,14 +56,14 @@
                     <td>12345678</td>
                     <td>5 minut oldin</td>
                     <td>
-                        <a href="">
+                        <button type="button" class="btn border-0 p-0" data-bs-toggle="modal" data-bs-target="#usersModal">
                             <UpdateIcon />
-                        </a>
+                        </button>
                     </td>
                     <td>
-                        <a href="">
+                        <button type="button" class="btn border-0 p-0" data-bs-toggle="modal" data-bs-target="#deleteModal">
                             <DeleteIcon />
-                        </a>
+                        </button>
                     </td>
                 </tr>
                 <tr>
@@ -80,14 +80,14 @@
                     <td>12345678</td>
                     <td>14 minut oldin</td>
                     <td>
-                        <a href="">
+                        <button type="button" class="btn border-0 p-0" data-bs-toggle="modal" data-bs-target="#usersModal">
                             <UpdateIcon />
-                        </a>
+                        </button>
                     </td>
                     <td>
-                        <a href="">
+                        <button type="button" class="btn border-0 p-0" data-bs-toggle="modal" data-bs-target="#deleteModal">
                             <DeleteIcon />
-                        </a>
+                        </button>
                     </td>
                 </tr>
                 <tr>
@@ -104,14 +104,14 @@
                     <td>12345678</td>
                     <td>5 minut oldin</td>
                     <td>
-                        <a href="">
+                        <button type="button" class="btn border-0 p-0" data-bs-toggle="modal" data-bs-target="#usersModal">
                             <UpdateIcon />
-                        </a>
+                        </button>
                     </td>
                     <td>
-                        <a href="">
+                        <button type="button" class="btn border-0 p-0" data-bs-toggle="modal" data-bs-target="#deleteModal">
                             <DeleteIcon />
-                        </a>
+                        </button>
                     </td>
                 </tr>
                 <tr>
@@ -128,14 +128,14 @@
                     <td>12345678</td>
                     <td>5 minut oldin</td>
                     <td>
-                        <a href="">
+                        <button type="button" class="btn border-0 p-0" data-bs-toggle="modal" data-bs-target="#usersModal">
                             <UpdateIcon />
-                        </a>
+                        </button>
                     </td>
                     <td>
-                        <a href="">
+                        <button type="button" class="btn border-0 p-0" data-bs-toggle="modal" data-bs-target="#deleteModal">
                             <DeleteIcon />
-                        </a>
+                        </button>
                     </td>
                 </tr>
                 <tr>
@@ -152,14 +152,15 @@
                     <td>12345678</td>
                     <td>5 minut oldin</td>
                     <td>
-                        <a href="">
+                        <button type="button" class="btn border-0 p-0" data-bs-toggle="modal" data-bs-target="#usersModal">
                             <UpdateIcon />
-                        </a>
+                        </button>
+                        
                     </td>
                     <td>
-                        <a href="">
+                        <button type="button" class="btn border-0 p-0" data-bs-toggle="modal" data-bs-target="#deleteModal">
                             <DeleteIcon />
-                        </a>
+                        </button>
                     </td>
 
                 </tr>
