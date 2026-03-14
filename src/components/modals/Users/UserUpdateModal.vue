@@ -19,13 +19,10 @@ import FormInput from '../../tags/FormInput.vue';
                     style="font-size: 13px; color: #171717;">Foydalanuvchi ma’lumotlarini o’zgartirish</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body">
-                    
-                    
-                    <FormInput label-name="Ism*" input-name="Lindsey Stroud"/>
-                    <FormInput label-name="Email*" input-name="lindsey.stroud@gmail.com"/>
-                    <FormInput label-name="Parol*" input-name="45638764583"/>
-                    
+                <div class="modal-body">   
+                    <FormInput input-form="updateName" label-name="Ism*" input-name="Lindsey Stroud"/>
+                    <FormInput input-form="updateEmail" label-name="Email*" input-name="lindsey.stroud@gmail.com"/>
+                    <FormInput input-form="updatePassword" label-name="Parol*" input-name="45638764583"/>  
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary">Qo’shish</button>

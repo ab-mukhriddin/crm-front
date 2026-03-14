@@ -23,7 +23,7 @@ defineProps({
 </script>
 
 <template>
-    <div class="row ms-3">
+    <div class="row ms-3 mt-3">
         
         <div class="col-3 ps-3">
             <SearchInput input-type="txt" :placeholder="searchName" />

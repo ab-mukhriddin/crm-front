@@ -1,5 +1,15 @@
 <script setup>
+import { useDeleteUser } from '@/stores/user/deleteUser';
 
+const {userId} = defineProps({
+    userId: Number
+})
+
+function delet(){
+    useDeleteUser().deleteUser(userId)
+    useF
+}
+    
 </script>
 
 <template>
@@ -16,7 +26,10 @@
                                 <span class="poppins-regular" style="font-size: 15px;">Rostan ham o’chirilsinmi ?</span>
                             </div>
                             <div class="col-6 col-sm-3">
-                                <button type="button" 
+                                <button @click="delet()"
+                                        data-bs-dismiss="modal" 
+                                        aria-label="Close"
+                                        type="button" 
                                         class="btn rounded-0 p-0" 
                                         style="background-color: rgb(46, 212, 122); 
                                                color: #fff;

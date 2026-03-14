@@ -23,6 +23,13 @@ const routes = [
         meta: {
             layout: defineAsyncComponent(() => import('@/layouts/DefaultLayout.vue'))
         }
+    },
+    {
+        path: '/login',
+        component: () => import('@/pages/LoginPage.vue'),
+        meta: {
+            layout: defineAsyncComponent(() => import('@/layouts/BlankLayout.vue'))
+        }
     }
 ]
 
