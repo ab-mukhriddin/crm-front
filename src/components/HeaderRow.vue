@@ -1,6 +1,7 @@
 <script setup>
 import UserCreateModal from './modals/Users/UserCreateModal.vue';
 import CompanyCreateModal from './modals/Companies/CompanyCreateModal.vue';
+import ClientCreateModal from './modals/Clients/ClientCreateModal.vue';
 
 
 const { modalName, textButton } = defineProps({
@@ -26,6 +27,7 @@ const { modalName, textButton } = defineProps({
         </div>
         <UserCreateModal v-if="modalName == 'userCreateModal'"/>
         <CompanyCreateModal v-else-if="modalName == 'companyCreateModal'"/>
+        <ClientCreateModal v-else-if="modalName == 'clientCreateModal'" />
     </div>
 </template>
 

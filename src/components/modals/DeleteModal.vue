@@ -1,4 +1,5 @@
 <script setup>
+import { useDeleteClient } from '@/stores/client/deleteClient';
 import { useDeleteCompany } from '@/stores/comany/deleteCompany';
 import { useDeleteUser } from '@/stores/user/deleteUser';
 
@@ -13,6 +14,9 @@ function delet(){
     }
     else if(whatDelet == "company"){
         useDeleteCompany().deleteCompany(deletId)
+    }
+    else if(whatDelet == "client"){
+        useDeleteClient().deleteClient(deletId)
     }
 }
     
