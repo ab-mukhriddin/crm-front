@@ -1,13 +1,19 @@
 <script setup>
+import { useDeleteCompany } from '@/stores/comany/deleteCompany';
 import { useDeleteUser } from '@/stores/user/deleteUser';
 
-const {userId} = defineProps({
-    userId: Number
+const {deletId, whatDelet} = defineProps({
+    deletId: Number,
+    whatDelet: String
 })
 
 function delet(){
-    useDeleteUser().deleteUser(userId)
-    useF
+    if(whatDelet == "user"){
+        useDeleteUser().deleteUser(deletId)
+    }
+    else if(whatDelet == "company"){
+        useDeleteCompany().deleteCompany(deletId)
+    }
 }
     
 </script>

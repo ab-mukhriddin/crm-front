@@ -10,7 +10,7 @@ import UserTableRow from '@/components/users/UserTableRow.vue';
 </script>
 
 <template>
-    <HeaderRow text-button="Foydalanuvchi qo’shish"/>
+    <HeaderRow text-button="Foydalanuvchi qo’shish" modal-name="userCreateModal"/>
     <SearchRow search-name="Foydalanuvchi qidirish" 
                 search-email="Email qidirish" 
                 search-password="Parol qidirish" 

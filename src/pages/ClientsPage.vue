@@ -1,5 +1,4 @@
 <script setup>
-import SaidbarRow from '@/components/SaidbarRow.vue';
 import HeaderRow from '@/components/HeaderRow.vue';
 import SearchRow from '@/components/SearchRow.vue';
 import TableRow from '@/components/TableRow.vue';

@@ -2,7 +2,7 @@
 import { reactive, ref } from 'vue';
 import FormInput from '../../tags/FormInput.vue';
 import { useCreateUser } from '@/stores/user/createUser';
-import { useFetchUsers } from '@/stores/user/getUsers';
+
 
 
 
@@ -20,7 +20,6 @@ function create(){
         user.password = ""
     })
     .catch(()=> {
-
     })
 }
 

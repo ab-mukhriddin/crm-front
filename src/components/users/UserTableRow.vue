@@ -67,7 +67,7 @@ import { ref } from 'vue';
                 </tr>
             </tbody>
         </table>
-        <DeleteModal :user-id="selectedUserId"/>
+        <DeleteModal :delet-id="selectedUserId" what-delet="user"/>
     </div>
     
 </template>

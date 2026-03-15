@@ -1,13 +1,17 @@
 <script setup>
 import UserCreateModal from './modals/Users/UserCreateModal.vue';
+import CompanyCreateModal from './modals/Companies/CompanyCreateModal.vue';
 
 
-defineProps({
+const { modalName, textButton } = defineProps({
     textButton: {
         type: String,
         required: true
-    }
+    },
+    modalName: String
+
 })
+
 
 </script>
 
@@ -16,11 +20,12 @@ defineProps({
         <div class="d-flex justify-content-end ms-4 pe-4" style="background-color: #fff;">
             <button type="button" class="btn btn-primary m-3 poppins-regular" 
                     data-bs-toggle="modal" 
-                    data-bs-target="#userCreateModal">
-                <span style="font-size: 13px;">{{textButton}}</span>
+                    :data-bs-target="'#' + modalName">
+                <span style="font-size: 13px;">{{ textButton }}</span>
             </button>
         </div>
-        <UserCreateModal />
+        <UserCreateModal v-if="modalName == 'userCreateModal'"/>
+        <CompanyCreateModal v-else-if="modalName == 'companyCreateModal'"/>
     </div>
 </template>
 
