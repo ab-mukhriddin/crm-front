@@ -4,8 +4,6 @@ import FormInput from '../../tags/FormInput.vue';
 import { useCreateUser } from '@/stores/user/createUser';
 
 
-
-
 let user = reactive({
     givenName: "",
     email: "",

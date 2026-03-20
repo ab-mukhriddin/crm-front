@@ -1,6 +1,9 @@
 <script setup>
 import FormInput from '../../tags/FormInput.vue';
-
+const {deletId, whatDelet} = defineProps({
+    deletId: Number,
+    whatDelet: String
+})
 </script>
 
 <template>

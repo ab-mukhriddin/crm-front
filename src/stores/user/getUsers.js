@@ -10,9 +10,9 @@ export const useFetchUsers = defineStore('fetchUsers', () => {
         count: 0
     })
 
-    function usersGet(){
+    function usersGet(url = ''){
         return new Promise((resolve, reject) => {
-            client.get('users')
+            client.get(`users${url}`)
             .then((res) => {
                 state.users = res.data.member;
                 state.count = res.data.totalItems;

@@ -6,6 +6,7 @@
     import DeleteModal from '../modals/DeleteModal.vue';
     import { ref } from 'vue';
 
+
     let selectedCompanyId = ref(null)
 
     useFetchCompanies().companiesGet()
@@ -14,10 +15,12 @@
     function openDeleteModal(id){
         selectedCompanyId.value = id
     }
+
+
 </script>
 
 <template>
-    <div class="row ms-3 ps-3 mt-4">
+    <div class="row ms-3 ps-3 mt-4 me-3">
         <table class="table shadow-sm" >
             <thead class="poppins-regular">
                 <tr>
@@ -32,18 +35,22 @@
             <tbody>
                 <tr v-for="value in companies" :key="value.id">
                     <td>
-                        <img src="./../../../public/image/2.png" 
-                                class="rounded-circle" 
-                                alt="..." 
-                                style="width:30px; height:30px; object-fit:cover;">
-                        <span class="ms-3 fontsize15px poppins-medium">
-                            {{ value.name }}
-                        </span>
+                        <td class="align-middle">
+                            <img src="./../../../public/image/2.png" 
+                                 class="rounded-circle" 
+                                 alt="..." 
+                                 style="width:30px; height:30px; object-fit:cover;">
+                        </td>
+                        <td class="ps-2 align-middle">
+                            <span class="fontsize15px poppins-medium">
+                                {{ value.name }}
+                            </span>
+                        </td>
                     </td>
-                    <td>{{ value.email }}</td>
-                    <td>{{ value.password }}</td>
-                    <td>{{ value.updatedAt }}</td>
-                    <td>
+                    <td class="align-middle">{{ value.email }}</td>
+                    <td class="align-middle">{{ value.password }}</td>
+                    <td class="align-middle">{{ value.updatedAt }}</td>
+                    <td class="text-center align-middle">
                         <button type="button" 
                                 class="btn border-0 p-0" 
                                 data-bs-toggle="modal" 
@@ -51,7 +58,7 @@
                             <UpdateIcon />
                         </button>
                     </td>
-                    <td>
+                    <td class="text-center align-middle">
                         <button @click="openDeleteModal(value.id)"
                                 type="button" 
                                 class="btn border-0 p-0" 

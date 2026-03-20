@@ -10,9 +10,9 @@ export const useFetchCompanies = defineStore('fetchcompanies', () => {
         count: 0
     })
 
-    function companiesGet(){
+    function companiesGet(url = ''){
         return new Promise((resolve, reject) => {
-            client.get('companies')
+            client.get(`companies${url}`)
             .then((res) => {
                 state.companies = res.data.member;
                 state.count = res.data.totalItems;

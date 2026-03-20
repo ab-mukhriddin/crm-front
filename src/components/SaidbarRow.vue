@@ -4,9 +4,13 @@ import ClientsIcon from './icons/ClientsIcon.vue';
 import CompaniesIcon from './icons/CompaniesIcon.vue';
 import SettingsIcon from './icons/SettingsIcon.vue';
 import MenuIcon from './icons/MenuIcon.vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
+import { useAboutMe } from '@/stores/user/aboutMe';
 
 const isCollapsed = ref(false)
+
+useAboutMe().aboutMe()
+const iAm = computed(() => useAboutMe().state.user)
 
 const toggleMenu = () => {
   isCollapsed.value = !isCollapsed.value
@@ -34,10 +38,10 @@ const toggleMenu = () => {
                          style="width:46px; height:46px; object-fit:cover;">
                     <div v-if="!isCollapsed" class="ms-3">
                         <span class="d-inline-block text-truncate fontsize14px poppins-medium" style="max-width: 130px;">
-                            Kahramonov Kahramon
+                            {{iAm.givenName}}
                         </span>
                         <span class="d-inline-block text-truncate text-muted fontsize11px" style="max-width: 130px;"> 
-                            abuurakhimov_mukhriddin@gmail.com
+                            {{iAm.email}}
                         </span>
                     </div>
                 </div>
@@ -66,11 +70,11 @@ const toggleMenu = () => {
                         </router-link>
                     </li>
                     <li class="">
-                        <a href="" class="nav-link d-flex align-items-center"
-                                    :class="isCollapsed ? 'justify-content-center' : 'justify-content-start'">
+                        <router-link to="/login" class="nav-link d-flex align-items-center"
+                                   :class="isCollapsed ? 'justify-content-center' : 'justify-content-start'">
                             <SettingsIcon />
                             <span v-if="!isCollapsed" class="ms-2">Sozlamalar</span> 
-                    </a>
+                    </router-link>
                     </li>
                 </ul>
 

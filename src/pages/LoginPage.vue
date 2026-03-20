@@ -1,7 +1,7 @@
 <script setup>
 import FormButton from '@/components/tags/FormButton.vue';
 import FormInput from '@/components/tags/FormInput.vue';
-import { useAuthorization } from '@/stores/user/authorization';
+import { useAuthorization } from '@/stores/user/authorization.js';
 import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
@@ -22,7 +22,6 @@ function auth(){
     })
     .catch(() => {
         isLoading.value = false
-        
     })
 }
 </script>
