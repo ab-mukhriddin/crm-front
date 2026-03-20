@@ -5,17 +5,20 @@
     import { computed } from 'vue';
     import DeleteModal from '../modals/DeleteModal.vue';
     import { ref } from 'vue';
-
+    import { useDateForm } from '@/stores/dateForm';
 
     let selectedCompanyId = ref(null)
+    const companyGetStory =useFetchCompanies()
+    
 
-    useFetchCompanies().companiesGet()
-    const companies = computed(() => useFetchCompanies().state.companies)
+    companyGetStory.companiesGet()
+    const companies = computed(() => companyGetStory.state.companies)
 
     function openDeleteModal(id){
         selectedCompanyId.value = id
     }
 
+    const storeDateForm = useDateForm()
 
 </script>
 
@@ -49,7 +52,7 @@
                     </td>
                     <td class="align-middle">{{ value.email }}</td>
                     <td class="align-middle">{{ value.password }}</td>
-                    <td class="align-middle">{{ value.updatedAt }}</td>
+                    <td class="align-middle">{{ storeDateForm.dateForm(value.updatedAt) }}</td>
                     <td class="text-center align-middle">
                         <button type="button" 
                                 class="btn border-0 p-0" 

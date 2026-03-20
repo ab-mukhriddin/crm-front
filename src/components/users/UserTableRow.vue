@@ -5,14 +5,15 @@ import UpdateIcon from './../icons/UpdateIcon.vue';
 import { computed } from 'vue';
 import DeleteModal from '../modals/DeleteModal.vue';
 import { ref } from 'vue';
+import { useDateForm } from '@/stores/dateForm';
 
 
-    let selectedUserId = ref(null)
+    const storeFormDate = useDateForm()
 
-    useFetchUsers().usersGet()
-
-    const users = computed(() => useFetchUsers().state.users)
-
+    const selectedUserId = ref(null)
+    const storeFetchUsers = useFetchUsers()
+    storeFetchUsers.usersGet()
+    const users = computed(() => storeFetchUsers.state.users)
     function openDeleteModal(id){
         selectedUserId.value = id
     }
@@ -45,7 +46,7 @@ import { ref } from 'vue';
                     </td>
                     <td>{{value.email}}</td>
                     <td>{{value.password}}</td>
-                    <td>{{value.updatedAt}}</td>
+                    <td>{{storeFormDate.dateForm(value.updatedAt)}}</td>
                     <td>
                         <button type="button" 
                                 class="btn border-0 p-0" 

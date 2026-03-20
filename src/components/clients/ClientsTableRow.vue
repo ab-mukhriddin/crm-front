@@ -4,8 +4,11 @@ import DeleteIcon from './../icons/DeleteIcon.vue';
 import UpdateIcon from './../icons/UpdateIcon.vue';
 import { useFetchClients } from '@/stores/client/getClients';
 import DeleteModal from '../modals/DeleteModal.vue';
+import { useDateForm } from '@/stores/dateForm';
 
-    let selectedIdClient = ref(null)
+    const storeFormDate = useDateForm()
+
+    const selectedIdClient = ref(null)
 
     useFetchClients().getClients()
     const clients = computed(() => useFetchClients().state.clients)
@@ -44,7 +47,7 @@ import DeleteModal from '../modals/DeleteModal.vue';
                     <td> {{ value.email }} </td>
                     <td> {{ value.password }} </td>
                     <td> {{ value.companyName }} </td>
-                    <td> {{ value.updatedAt }} </td>
+                    <td> {{storeFormDate.dateForm(value.updatedAt)}} </td>
                     <td>
                         <button type="button" class="btn border-0 p-0" data-bs-toggle="modal" data-bs-target="#usersModal">
                             <UpdateIcon />
