@@ -1,6 +1,6 @@
 <script setup>
 import SearchInput from '@/components/tags/SearchInput.vue';
-import { useFetchCompanies } from '@/stores/comany/getCompanies';
+import { useFetchCompanies } from '@/stores/comany/getCompanies.js';
 import SearchInputDate from '../tags/SearchInputDate.vue';
 
 

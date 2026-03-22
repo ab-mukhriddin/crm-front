@@ -1,6 +1,6 @@
 <script setup>
 import HeaderRow from '@/components/HeaderRow.vue';
-import SearchRow from '@/components/SearchRow.vue';
+import ClientsSearchRow from '@/components/clients/ClientsSearchRow.vue';
 
 import ClientsTableRow from '@/components/clients/ClientsTableRow.vue';
 import DeleteModal from '@/components/modals/DeleteModal.vue';
@@ -11,10 +11,7 @@ import DeleteModal from '@/components/modals/DeleteModal.vue';
 
 <template>
     <HeaderRow text-button="Mijozlar qo’shish" modal-name="clientCreateModal"/>
-    <SearchRow search-name="Mijozlar qidirish" 
-                search-email="Email qidirish" 
-                search-password="Parol qidirish" 
-                serach-data="So’ngi faollikni qidirish" />
+    <ClientsSearchRow />
     <ClientsTableRow />
     <DeleteModal />
 </template>

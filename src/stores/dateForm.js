@@ -15,7 +15,7 @@ export const useDateForm = defineStore('dateForm', () => {
             const d = updated.getDate()
             const m = updated.getMonth()
             const y = updated.getFullYear()
-            return `${months[m]}.${d}.${y}`
+            return `${months[m]} ${d}, ${y}`
         }
         const diffMs = nowDate - updated
         

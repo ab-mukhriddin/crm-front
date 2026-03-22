@@ -2,12 +2,14 @@
     import { useFetchCompanies } from '@/stores/comany/getCompanies';
     import DeleteIcon from './../icons/DeleteIcon.vue';
     import UpdateIcon from './../icons/UpdateIcon.vue';
-    import { computed } from 'vue';
+    import { computed, reactive } from 'vue';
     import DeleteModal from '../modals/DeleteModal.vue';
     import { ref } from 'vue';
     import { useDateForm } from '@/stores/dateForm';
+import CompanyUpdateModal from '../modals/Companies/CompanyUpdateModal.vue';
 
     let selectedCompanyId = ref(null)
+    let selectedCompany = ref({})
     const companyGetStory =useFetchCompanies()
     
 
@@ -16,6 +18,10 @@
 
     function openDeleteModal(id){
         selectedCompanyId.value = id
+    }
+
+    function openUpadetModal(data){
+        selectedCompany.value = data
     }
 
     const storeDateForm = useDateForm()
@@ -54,10 +60,11 @@
                     <td class="align-middle">{{ value.password }}</td>
                     <td class="align-middle">{{ storeDateForm.dateForm(value.updatedAt) }}</td>
                     <td class="text-center align-middle">
-                        <button type="button" 
+                        <button @click="openUpadetModal(value)"
+                                type="button" 
                                 class="btn border-0 p-0" 
                                 data-bs-toggle="modal" 
-                                data-bs-target="#usersModal">
+                                data-bs-target="#companyUpdateModal">
                             <UpdateIcon />
                         </button>
                     </td>
@@ -75,6 +82,7 @@
             </tbody>
         </table>
         <DeleteModal :delet-id="selectedCompanyId" what-delet="company"/>
+        <CompanyUpdateModal :company-date="selectedCompany" /> 
     </div>
 </template>
 
