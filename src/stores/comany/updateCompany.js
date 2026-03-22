@@ -7,7 +7,7 @@ export const useUpdateCompany = defineStore('updateCompany', () => {
     function updateCompany(company, id){
 
         return new Promise((resolve, reject) => {
-            client.patch(`companies/${id}`, company)
+            client.patch(`companies/update/${id}`, company)
             .then(()=>{
                 resolve();
                 console.log('Good')

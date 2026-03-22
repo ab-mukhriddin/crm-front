@@ -13,26 +13,13 @@ const {companyDate} = defineProps({
 const company = reactive({
     name: '',
     email: '',
-    createdAt: '',
     password: '',
-    updatedAt: ''
 })
-
-function forDate(diff){
-    const now = new Date()
-
-    // PHP sozlamasida timzone Berlinda bo'lgni uchun berlinda vaqt +1UTC Moskvada esa +3UTC farqi 2 farqi 120 minut
-    
-    const date = new Date(now.getTime() - (120*60*1000))
-    console.log(diff)
-    return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}T${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`
-}
 
 watch(() => companyDate, (newCompany) => {
     if (newCompany) {
         company.name = newCompany.name || ''
         company.email = newCompany.email || ''
-        company.createdAt = newCompany.createdAt || ''
         company.password = newCompany.password || ''
         
 
@@ -40,8 +27,6 @@ watch(() => companyDate, (newCompany) => {
 }, { immediate: true, deep: true })
 
 function update(){
-    const diff = new Date(company.createdAt).getTimezoneOffset()
-    company.updatedAt = forDate(company.createdAt)
     useUpdateCompany().updateCompany(company, companyDate.id)
 }
 
