@@ -49,3 +49,7 @@
     font-size: 11px;
     color: #707683;
 }
+
+.active {
+    color: rgb(33, 141, 199) !important;
+}

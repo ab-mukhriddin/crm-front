@@ -31,12 +31,16 @@ function create(){
          aria-labelledby="staticBackdropLabel" 
          aria-hidden="true"
          style="background-color:">
-         
         <div class="modal-dialog modal-dialog-centered" >
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title poppins-semibold" id="staticBackdropLabel"
-                    style="font-size: 13px; color: #171717;">Kampaniya ma'lumotlarini kriting</h1>
+                    <h1 
+                        class="modal-title poppins-semibold" 
+                        id="staticBackdropLabel"
+                        style="font-size: 13px; color: #171717;"
+                        >
+                        Kampaniya ma'lumotlarini kriting
+                    </h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -53,10 +57,12 @@ function create(){
                     <button type="button" 
                             class="btn btn-primary"
                             data-bs-dismiss="modal" 
-                            aria-label="Close">Qo’shish</button>
+                            aria-label="Close">
+                        Qo’shish
+                    </button>
                 </div>
-    </div>
-    </div>
+            </div>
+        </div>
     </div>
 </template>
 

@@ -1,4 +1,4 @@
-import axios from "axios";
+import { client } from "@/plugins/axios";
 import { defineStore } from "pinia";
 
 
@@ -6,7 +6,7 @@ export const useAuthorization = defineStore('authorization', () => {
     
     function userAuth(data){
         return new Promise((resolve, reject) => {
-            axios.post('http://localhost:8880/api/users/auth', data)
+            client.post('users/auth', data)
             .then((res) => {
                 localStorage.setItem('token', res.data.token)
                 resolve();
@@ -16,5 +16,11 @@ export const useAuthorization = defineStore('authorization', () => {
             })
         })
     }
-    return {userAuth}
+
+    function getout(){
+        localStorage.removeItem('token')
+        localStorage.removeItem('sidebarCollapsed')
+    }
+
+    return {userAuth, getout}
 })

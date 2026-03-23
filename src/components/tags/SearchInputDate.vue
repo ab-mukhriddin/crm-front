@@ -259,7 +259,7 @@ onUnmounted(() => {
             </svg>
         </span>
             <input type="text"
-                   class="form-control rounded-0 border border-0 fontsize12px"
+                   class="form-control rounded-0 border border-0 fontsize12px" 
                    :placeholder="placeholder"
                    :value="displayValue"
                    readonly>

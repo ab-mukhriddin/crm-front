@@ -41,12 +41,12 @@ import ClientUpdateModal from '../modals/Clients/ClientUpdateModal.vue';
                 <tr v-for="value in clients" :key="value.id">
                     <td>
                         <td class="align-middle">
-                            <img src="./../../../public/image/1.png" 
+                            <img src="./../../../public/image/3.jpg" 
                                 class="rounded-circle" 
                                 alt="..." 
                                 style="width:30px; height:30px; object-fit:cover;">
                         </td>
-                        <td class="align-middle">
+                        <td class="align-middle ps-2">
                             <span class="fontsize15px poppins-medium">
                                 {{value.givenName}}
                             </span>

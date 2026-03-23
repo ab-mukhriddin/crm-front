@@ -1,7 +1,11 @@
 <script setup>
-import { reactive, watch } from 'vue';
+import { reactive, ref, watch } from 'vue';
 import FormInput from '../../tags/FormInput.vue';
 import { useUpdateCompany } from '@/stores/comany/updateCompany.js';
+import AllertModal from '../AllertModal.vue';
+import { useFetchCompanies } from '@/stores/comany/getCompanies.js';
+
+const modalOpen =ref(null)
 
 const {companyDate} = defineProps({
     companyDate: {
@@ -21,13 +25,15 @@ watch(() => companyDate, (newCompany) => {
         company.name = newCompany.name || ''
         company.email = newCompany.email || ''
         company.password = newCompany.password || ''
-        
-
     }
 }, { immediate: true, deep: true })
 
 function update(){
     useUpdateCompany().updateCompany(company, companyDate.id)
+    .then(() => {
+        modalOpen.value.openModal()
+        useFetchCompanies().companiesGet()
+    })
 }
 
 
@@ -43,7 +49,10 @@ function update(){
             <div class="modal-content">
                 <div class="modal-header">
                     <h1 class="modal-title poppins-semibold"
-                    style="font-size: 13px; color: #171717;">Kampaniya ma'lumotlarini kriting</h1>
+                        style="font-size: 13px; color: #171717;"
+                        >
+                        Kampaniya ma'lumotlarini kriting
+                    </h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
@@ -60,9 +69,10 @@ function update(){
                             data-bs-dismiss="modal" 
                             aria-label="Close">O'zgartirish</button>
                 </div>
+            </div>
+        </div>
     </div>
-    </div>
-    </div>
+    <AllertModal ref="modalOpen" message="Ma’lumotlat muaffaqiyatli o’zgartirildi" />
 </template>
 
 <style>

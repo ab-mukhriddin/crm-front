@@ -1,5 +1,4 @@
 <script setup>
-import Allert from '@/components/Allert.vue';
 import FormButton from '@/components/tags/FormButton.vue';
 import FormInput from '@/components/tags/FormInput.vue';
 import { useAuthorization } from '@/stores/user/authorization.js';
@@ -17,7 +16,6 @@ const authorization = reactive({
 const router = useRouter()
 
 function auth(){
-    console.log(authorization)
     isLoading.value = true
     useAuthorization().userAuth(authorization)
     .then(()=>{

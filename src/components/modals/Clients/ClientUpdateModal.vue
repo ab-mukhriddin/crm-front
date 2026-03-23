@@ -1,9 +1,14 @@
 <script setup>
-import { computed, reactive, watch } from 'vue';
+import { computed, reactive, watch, ref } from 'vue';
 import FormInput from '@/components/tags/FormInput.vue';
 import FormSelect from '@/components/tags/FormSelect.vue';
-import { useFetchCompanies } from '@/stores/comany/getCompanies';
-import { useUpdateClient } from '@/stores/client/updateClient';
+import { useFetchCompanies } from '@/stores/comany/getCompanies.js';
+import { useUpdateClient } from '@/stores/client/updateClient.js';
+import AllertModal from '../AllertModal.vue';
+import { useFetchClients } from '@/stores/client/getClients.js';
+
+const modalOpen = ref(null)
+
 const { clientData } = defineProps({
         clientData: {
             type: Object,
@@ -36,6 +41,10 @@ watch(() => clientData, (newData) => {
 function update(){
     
     useUpdateClient().updateClient(dataClient, clientData.id)
+    .then(() => {
+        modalOpen.value.openModal()
+        useFetchClients().getClients()
+    })
     
 }
 
@@ -52,8 +61,11 @@ function update(){
         <div class="modal-dialog modal-dialog-centered" >
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title poppins-semibold" id="staticBackdropLabel"
-                    style="font-size: 13px; color: #171717;">Kampaniya ma'lumotlarini kriting</h1>
+                    <h1 class="modal-title poppins-semibold" 
+                        id="staticBackdropLabel"
+                        style="font-size: 13px; color: #171717;">
+                        Kampaniya ma'lumotlarini kriting
+                    </h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -69,12 +81,14 @@ function update(){
                 <div @click="update()" class="modal-footer">
                     <button type="button" 
                             class="btn btn-primary"
-                            data-bs-dismiss="modal" 
-                            aria-label="Close">O'zgartirish</button>
+                            data-bs-dismiss="modal">
+                        O'zgartirish
+                    </button>
                 </div>
+            </div>
+        </div>
     </div>
-    </div>
-    </div>
+    <AllertModal ref="modalOpen" message="Ma’lumotlat muaffaqiyatli o’zgartirildi" />
 </template>
 
 <style>
