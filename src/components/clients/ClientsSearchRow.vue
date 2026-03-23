@@ -45,23 +45,22 @@ const searchClientToCompany = (val) => {
 </script>
 
 <template>
-    <div class="row ms-3 mt-3 me-3">
+    <div class="d-flex justify-content-center ms-3 mt-3 me-3">
         
-        <div class="col-2 ps-3 pe-0">
+        <div class="ps-3 pe-0">
             <SearchInput @enter="searchClientToName" placeholder="Mijozlar  qidirish" />
         </div>
-        <div class="col-2 ps-3 pe-0">
+        <div class="ps-3 pe-0">
             <SearchInput @enter="searchClientToEmail" placeholder="Email qidirish" />
         </div>
-        <div class="col-2 ps-3 pe-0">
+        <div class="ps-3 pe-0">
             <SearchInput @enter="searchClientToPassword" placeholder="Parol qidirish" />
         </div>
-        <div class="col-2 ps-3 pe-0">
+        <div class="ps-3 pe-0">
             <SearchInput @enter="searchClientToCompany" placeholder="Ishlash joyini qidirish" />
         </div>
-        <div class="col-2 ps-3 pe-0">
+        <div class="ps-3 pe-0">
             <SearchInputDate placeholder="So’ngi faollikni qidirish" @change="searchClientToUpdateAt"/>
-            <!-- <SearchInput input-type="date" placeholder="So’ngi faollikni qidirish" />  -->
         </div>
     </div>
 </template>

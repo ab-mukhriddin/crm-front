@@ -1,12 +1,15 @@
 <script setup>
+import Allert from '@/components/Allert.vue';
 import FormButton from '@/components/tags/FormButton.vue';
 import FormInput from '@/components/tags/FormInput.vue';
 import { useAuthorization } from '@/stores/user/authorization.js';
 import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
-let isLoading = ref(false)
-let authorization = reactive({
+const isLoading = ref(false)
+
+
+const authorization = reactive({
     email: "",
     password: ""
 })
@@ -32,12 +35,10 @@ function auth(){
             <h3 class="text-center text-primary mt-3">Kirish</h3>
             <form>
                 <FormInput v-model="authorization.email" 
-                           input-form="loginEmail" 
                            input-type="email" 
                            input-name="user@example.com" 
                            label-name="Email" />
                 <FormInput v-model="authorization.password" 
-                           input-form="loginPassword" 
                            input-type="password" 
                            input-name="***************" 
                            label-name="Parol" />

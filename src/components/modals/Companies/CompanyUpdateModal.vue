@@ -48,17 +48,11 @@ function update(){
                 </div>
                 <div class="modal-body">
                     <FormInput v-model="company.name" 
-                               input-form="updateCompanyName" 
-                               label-name="Kampaniya nomi*" 
-                               input-name=""/>
+                               label-name="Kampaniya nomi*" />
                     <FormInput v-model="company.email" 
-                               input-form="updateCompanyEmail" 
-                               label-name="Email*" 
-                               input-name=""/>
+                               label-name="Email*" />
                     <FormInput v-model="company.password" 
-                               input-form="updateCompanyPassword" 
-                               label-name="Parol*" 
-                               input-name=""/>
+                               label-name="Parol*" />
                 </div>
                 <div @click="update()" class="modal-footer">
                     <button type="button" 

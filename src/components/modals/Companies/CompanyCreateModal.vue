@@ -41,17 +41,11 @@ function create(){
                 </div>
                 <div class="modal-body">
                     <FormInput v-model="company.name" 
-                               input-form="createCompanyName" 
-                               label-name="Kampaniya nomi*" 
-                               input-name=""/>
+                               label-name="Kampaniya nomi*"/>
                     <FormInput v-model="company.email" 
-                               input-form="createCompanyEmail" 
-                               label-name="Email*" 
-                               input-name=""/>
+                               label-name="Email*"/>
                     <FormInput v-model="company.password" 
-                               input-form="createCompanyPassword" 
-                               label-name="Parol*" 
-                               input-name=""/>
+                               label-name="Parol*"/>
                 </div>
                 <div @click="create()" class="modal-footer">
                     <button type="button" 

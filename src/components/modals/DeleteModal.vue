@@ -1,7 +1,14 @@
 <script setup>
-import { useDeleteClient } from '@/stores/client/deleteClient';
-import { useDeleteCompany } from '@/stores/comany/deleteCompany';
-import { useDeleteUser } from '@/stores/user/deleteUser';
+import { useDeleteClient } from '@/stores/client/deleteClient.js';
+import { useDeleteCompany } from '@/stores/comany/deleteCompany.js';
+import { useDeleteUser } from '@/stores/user/deleteUser.js';
+import AllertModal from './AllertModal.vue';
+import { ref } from 'vue';
+import { useFetchUsers } from '@/stores/user/getUsers';
+import { useFetchClients } from '@/stores/client/getClients';
+import { useFetchCompanies } from '@/stores/comany/getCompanies';
+
+const modalOpen = ref(null)
 
 const {deletId, whatDelet} = defineProps({
     deletId: Number,
@@ -11,12 +18,25 @@ const {deletId, whatDelet} = defineProps({
 function delet(){
     if(whatDelet == "user"){
         useDeleteUser().deleteUser(deletId)
+        .then(() => {
+            modalOpen.value.openModal()
+            useFetchUsers().usersGet()
+        })
     }
     else if(whatDelet == "company"){
         useDeleteCompany().deleteCompany(deletId)
+        .then(() => {
+            modalOpen.value.openModal()
+            useFetchCompanies().companiesGet()
+            
+        })
     }
     else if(whatDelet == "client"){
         useDeleteClient().deleteClient(deletId)
+        .then(() => {
+            modalOpen.value.openModal()
+            useFetchClients().getClients()
+        })
     }
 }
     
@@ -68,6 +88,7 @@ function delet(){
             </div>
         </div>
     </div>
+    <AllertModal ref="modalOpen" message="Ma’lumotlat muaffaqiyatli o'chirildi" />
 </template>
 
 <style scoped>

@@ -6,15 +6,11 @@
         },
         inputName: {
             type: String,
-            required: true
+            default: ""
         },
         inputType: {
             type: String,
             default: 'text'
-        },
-        inputForm: {
-            type: String,
-            required: true
         },
         modelValue: String
     })
@@ -23,8 +19,12 @@
 </script>
 
 <template>
-    <label :for="inputForm" class="form-label">{{labelName}}</label>
-    <input :value="modelValue" @input="$emit('update:modelValue', $event.target.value)" :type="inputType" :id="inputForm" class="form-control mb-3" :placeholder="inputName">
+    <label class="form-label">{{labelName}}</label>
+    <input :value="modelValue" 
+           @input="$emit('update:modelValue', $event.target.value)" 
+           :type="inputType" 
+           class="form-control mb-3" 
+           :placeholder="inputName">
 </template>
 
 <style>

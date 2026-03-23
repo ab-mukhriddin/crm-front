@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref } from 'vue';
+import { reactive} from 'vue';
 import FormInput from '../../tags/FormInput.vue';
 import { useCreateUser } from '@/stores/user/createUser';
 
@@ -39,9 +39,12 @@ function create(){
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <FormInput v-model="user.givenName" input-form="createUserName" label-name="Ism*" input-name="Lindsey Stroud"/>
-                    <FormInput v-model="user.email" input-form="createUserEmail" label-name="Email*" input-name="lindsey.stroud@gmail.com"/>
-                    <FormInput v-model="user.password" input-form="createUserPassword" label-name="Parol*" input-name="45638764583"/>
+                    <FormInput v-model="user.givenName" 
+                               label-name="Ism*"/>
+                    <FormInput v-model="user.email" 
+                               label-name="Email*"/>
+                    <FormInput v-model="user.password" 
+                               label-name="Parol*"/>
                 </div>
                 <div @click="create()" class="modal-footer">
                     <button type="button" 

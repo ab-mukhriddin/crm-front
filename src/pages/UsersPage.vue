@@ -1,6 +1,5 @@
 <script setup>
 import HeaderRow from '@/components/HeaderRow.vue';
-import SearchRow from '@/components/SearchRow.vue';
 
 import UserUpdateModal from '@/components/modals/Users/UserUpdateModal.vue';
 import UserTableRow from '@/components/users/UserTableRow.vue';

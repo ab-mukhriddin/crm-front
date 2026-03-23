@@ -2,14 +2,14 @@
 import { computed, ref } from 'vue';
 import DeleteIcon from './../icons/DeleteIcon.vue';
 import UpdateIcon from './../icons/UpdateIcon.vue';
-import { useFetchClients } from '@/stores/client/getClients';
+import { useFetchClients } from '@/stores/client/getClients.js';
 import DeleteModal from '../modals/DeleteModal.vue';
-import { useDateForm } from '@/stores/dateForm';
+import { useDateForm } from '@/stores/dateForm.js';
+import ClientUpdateModal from '../modals/Clients/ClientUpdateModal.vue';
 
     const storeFormDate = useDateForm()
-
     const selectedIdClient = ref(null)
-
+    const selectedClient = ref({})
     useFetchClients().getClients()
     const clients = computed(() => useFetchClients().state.clients)
 
@@ -17,14 +17,18 @@ import { useDateForm } from '@/stores/dateForm';
         selectedIdClient.value = id
     }
 
+    function openUpdateModal(data){
+        selectedClient.value = data
+    }
+
 </script>
 
 <template>
-    <div class="row ms-3 ps-3 mt-4">
+    <div class="row ms-3 ps-3 mt-4 me-3">
         <table class="table shadow-sm" >
             <thead class="poppins-regular">
                 <tr>
-                    <td >Foydalanuvchilar</td>
+                    <td>Foydalanuvchilar</td>
                     <td>Email</td>
                     <td>Parol</td>
                     <td>Ishlash joyi</td>
@@ -36,24 +40,32 @@ import { useDateForm } from '@/stores/dateForm';
             <tbody>
                 <tr v-for="value in clients" :key="value.id">
                     <td>
-                        <img src="./../../../public/image/1.png" 
+                        <td class="align-middle">
+                            <img src="./../../../public/image/1.png" 
                                 class="rounded-circle" 
                                 alt="..." 
                                 style="width:30px; height:30px; object-fit:cover;">
-                        <span class="ms-3 fontsize15px poppins-medium">
-                            {{value.givenName}}
-                        </span>
+                        </td>
+                        <td class="align-middle">
+                            <span class="fontsize15px poppins-medium">
+                                {{value.givenName}}
+                            </span>
+                        </td>
                     </td>
-                    <td> {{ value.email }} </td>
-                    <td> {{ value.password }} </td>
-                    <td> {{ value.companyName }} </td>
-                    <td> {{storeFormDate.dateForm(value.updatedAt)}} </td>
-                    <td>
-                        <button type="button" class="btn border-0 p-0" data-bs-toggle="modal" data-bs-target="#usersModal">
+                    <td class="align-middle"> {{ value.email }} </td>
+                    <td class="align-middle"> {{ value.password }} </td>
+                    <td class="align-middle"> {{ value.companyName }} </td>
+                    <td class="align-middle"> {{storeFormDate.dateForm(value.updatedAt)}} </td>
+                    <td class="text-center align-middle">
+                        <button @click="openUpdateModal(value)"
+                                type="button" 
+                                class="btn border-0 p-0" 
+                                data-bs-toggle="modal" 
+                                data-bs-target="#clientUpdateModal">
                             <UpdateIcon />
                         </button>
                     </td>
-                    <td>
+                    <td class="text-center align-middle">
                         <button @click="openDeleteModal(value.id)" 
                                 type="button" class="btn border-0 p-0" 
                                 data-bs-toggle="modal" 
@@ -65,6 +77,7 @@ import { useDateForm } from '@/stores/dateForm';
             </tbody>
         </table>
         <DeleteModal what-delet="client" :delet-id="selectedIdClient" />
+        <ClientUpdateModal :client-data="selectedClient" />
     </div>
 </template>
 
