@@ -2,65 +2,59 @@
 import SearchInput from '@/components/tags/SearchInput.vue';
 import SearchInputDate from '../tags/SearchInputDate.vue';
 import { useFetchClients } from '@/stores/client/getClients.js';
+import {ref, reactive, watch } from 'vue';
 
 
 const clientsSore = useFetchClients()
-const searchClientToUpdateAt = (val) => { 
-    if (val.start && val.end) {
-        const formatForAPI = (date) => {
-            const year = date.getFullYear()
-            const month = (date.getMonth() + 1).toString().padStart(2, '0')
-            const day = date.getDate().toString().padStart(2, '0')
-            return `${year}-${month}-${day}`
-        }
-        const start = new Date(val.start)
-        const end = new Date(val.end)
-        end.setDate(end.getDate() + 1)
 
-        const startStr = formatForAPI(start)
-        const endStr = formatForAPI(end)
-        
-        const url =  `?updatedAt[after]=${startStr}&updatedAt[before]=${endStr}`
-        clientsSore.getClients(url)
+const date = ref('')
+
+const client = reactive({
+    givenName: "",
+    email: "",
+    password: "",
+    company: ""
+})
+
+watch([()=>client.givenName, ()=>client.email, ()=>client.password, ()=>client.company, date], ([newName, newEmail, newPassword, newCompany, newDate]) => {
+    const searchParams = new URLSearchParams()
+    if(newName.trim()) searchParams.append('givenName', newName.trim())
+    if(newEmail.trim()) searchParams.append('email', newEmail.trim())
+    if(newPassword.trim()) searchParams.append('password', newPassword.trim())
+    if(newCompany.trim()) searchParams.append('company', newCompany.trim())
+    if(newDate){
+        let d = newDate.split(':')
+        searchParams.append('updatedAt[after]', d[0])
+        searchParams.append('updatedAt[before]', d[1])
     }
-}
+    const url = searchParams.toString()? `?${searchParams.toString()}` : ""
+    clientsSore.getClients(url)
+})
 
 
-const searchClientToName = (val) => {
-    clientsSore.getClients(`?givenName=${val}`)
-}
-
-const searchClientToEmail = (val) => {
-    clientsSore.getClients(`?email=${val}`)
-}
-
-const searchClientToPassword = (val) => {
-    clientsSore.getClients(`?password=${val}`)
-}
-
-const searchClientToCompany = (val) => {
-    clientsSore.getClients(`?company=${val}`)
+function updateDate(val){
+    date.value = val
 }
 
 </script>
 
 <template>
-    <div class="d-flex justify-content-center ms-3 mt-3 me-3">
+    <div class="d-flex justify-content-between ms-3 mt-3 me-3">
         
         <div class="ps-3 pe-0">
-            <SearchInput @enter="searchClientToName" placeholder="Mijozlar  qidirish" />
+            <SearchInput v-model="client.givenName" placeholder="Mijozlar  qidirish" />
         </div>
         <div class="ps-3 pe-0">
-            <SearchInput @enter="searchClientToEmail" placeholder="Email qidirish" />
+            <SearchInput v-model="client.email" placeholder="Email qidirish" />
         </div>
         <div class="ps-3 pe-0">
-            <SearchInput @enter="searchClientToPassword" placeholder="Parol qidirish" />
+            <SearchInput v-model="client.password" placeholder="Parol qidirish" />
         </div>
         <div class="ps-3 pe-0">
-            <SearchInput @enter="searchClientToCompany" placeholder="Ishlash joyini qidirish" />
+            <SearchInput v-model="client.company" placeholder="Ishlash joyini qidirish" />
         </div>
         <div class="ps-3 pe-0">
-            <SearchInputDate placeholder="So’ngi faollikni qidirish" @change="searchClientToUpdateAt"/>
+            <SearchInputDate @update:model-value="updateDate"/>
         </div>
     </div>
 </template>

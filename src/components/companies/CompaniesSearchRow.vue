@@ -1,41 +1,35 @@
 <script setup>
 import SearchInput from '@/components/tags/SearchInput.vue';
-import { useFetchCompanies } from '@/stores/comany/getCompanies.js';
 import SearchInputDate from '../tags/SearchInputDate.vue';
+import { useFetchCompanies } from '@/stores/comany/getCompanies.js';
+import {ref, reactive, watch } from 'vue';
 
 
-const companiesStore = useFetchCompanies()
-const searchCompanyToUpdateAt = (val) => { 
-    if (val.start && val.end) {
-        const formatForAPI = (date) => {
-            const year = date.getFullYear()
-            const month = (date.getMonth() + 1).toString().padStart(2, '0')
-            const day = date.getDate().toString().padStart(2, '0')
-            return `${year}-${month}-${day}`
-        }
-        const start = new Date(val.start)
-        const end = new Date(val.end)
-        end.setDate(end.getDate() + 1)
+const date = ref('')
+const companinesStore = useFetchCompanies()
 
-        const startStr = formatForAPI(start)
-        const endStr = formatForAPI(end)
-        
-        const url = `?updatedAt[after]=${startStr}&updatedAt[before]=${endStr}`
-        companiesStore.companiesGet(url)
+const company = reactive({
+    name: "",
+    email: "",
+    password: ""
+})
+watch([() => company.name, () => company.email, ()=> company.password, date], ([newName, newEmail, newPassword, newDate]) => {
+    const searchParams = new URLSearchParams()
+    if(newName.trim()) searchParams.append('name', newName.trim())
+    if(newEmail.trim()) searchParams.append('email', newEmail.trim())
+    if(newPassword.trim()) searchParams.append('password', newPassword.trim())
+    if(newDate){
+        let d = newDate.split(':')
+        searchParams.append('updatedAt[after]', d[0])
+        searchParams.append('updatedAt[before]', d[1])
     }
-}
+    const url = searchParams.toString()? `?${searchParams.toString()}` : ""
+    companinesStore.companiesGet(url)
 
+})
 
-const searchCompanyToName = (val) => {
-    companiesStore.companiesGet(`?name=${val}`)
-}
-
-const searchCompanyToEmail = (val) => {
-    companiesStore.companiesGet(`?email=${val}`)
-}
-
-const searchCompanyToPassword = (val) => {
-    companiesStore.companiesGet(`?password=${val}`)
+function updateDate(val){
+    date.value = val
 }
 </script>
 
@@ -43,16 +37,16 @@ const searchCompanyToPassword = (val) => {
     <div class="row ms-3 mt-3 me-3">
         
         <div class="col-3 ps-3 pe-0">
-            <SearchInput @enter="searchCompanyToName" placeholder="Kompaniya  qidirish" />
+            <SearchInput v-model="company.name" placeholder="Kompaniya  qidirish" />
         </div>
         <div class="col-3 ps-3 pe-0">
-            <SearchInput @enter="searchCompanyToEmail" placeholder="Email qidirish" />
+            <SearchInput v-model="company.email" placeholder="Email qidirish" />
         </div>
         <div class="col-3 ps-3 pe-0">
-            <SearchInput @enter="searchCompanyToPassword" placeholder="Parol qidirish" />
+            <SearchInput v-model="company.password" placeholder="Parol qidirish" />
         </div>
         <div class="col-3 ps-3 pe-0">
-            <SearchInputDate placeholder="So’ngi faollikni qidirish" @change="searchCompanyToUpdateAt"/>
+            <SearchInputDate @update:model-value="updateDate"/>
             <!-- <SearchInput input-type="date" placeholder="So’ngi faollikni qidirish" /> -->
         </div>
     </div>

@@ -2,57 +2,53 @@
 import SearchInput from '@/components/tags/SearchInput.vue';
 import SearchInputDate from '../tags/SearchInputDate.vue';
 import { useFetchUsers } from '@/stores/user/getUsers';
+import {ref, reactive, watch } from 'vue';
 
 
+const date = ref('')
 const usersStore = useFetchUsers()
-const searchUserToUpdateAt = (val) => { 
-    if (val.start && val.end) {
-        const formatForAPI = (date) => {
-            const year = date.getFullYear()
-            const month = (date.getMonth() + 1).toString().padStart(2, '0')
-            const day = date.getDate().toString().padStart(2, '0')
-            return `${year}-${month}-${day}`
-        }
-        const start = new Date(val.start)
-        const end = new Date(val.end)
-        end.setDate(end.getDate() + 1)
 
-        const startStr = formatForAPI(start)
-        const endStr = formatForAPI(end)
-        
-        const url = `?updatedAt[after]=${startStr}&updatedAt[before]=${endStr}`
-        usersStore.usersGet(url)
+const user = reactive({
+    givenName: "",
+    email: "",
+    password: ""
+})
+watch([() => user.givenName, () => user.email, ()=> user.password, date], ([newName, newEmail, newPassword, newDate]) => {
+    const searchParams = new URLSearchParams()
+    if(newName.trim()) searchParams.append('givenName', newName.trim())
+    if(newEmail.trim()) searchParams.append('email', newEmail.trim())
+    if(newPassword.trim()) searchParams.append('password', newPassword.trim())
+    if(newDate){
+        let d = newDate.split(':')
+        searchParams.append('updatedAt[after]', d[0])
+        searchParams.append('updatedAt[before]', d[1])
     }
+    const url = searchParams.toString()? `?${searchParams.toString()}` : ""
+    usersStore.usersGet(url)
+
+})
+
+function updateDate(val){
+    date.value = val
 }
 
 
-const searchUserToName = (val) => {
-    usersStore.usersGet(`?givenName=${val}`)
-}
-
-const searchUserToEmail = (val) => {
-    usersStore.usersGet(`?email=${val}`)
-}
-
-const searchUserToPassword = (val) => {
-    usersStore.usersGet(`?password=${val}`)
-}
 </script>
 
 <template>
     <div class="row ms-3 mt-3 me-3">
         
         <div class="col-3 ps-3 pe-0">
-            <SearchInput @enter="searchUserToName" placeholder="Foydalanuvchi qidirish" />
+            <SearchInput v-model="user.givenName" placeholder="Foydalanuvchi qidirish" />
         </div>
         <div class="col-3 ps-3 pe-0">
-            <SearchInput @enter="searchUserToEmail" placeholder="Email qidirish" />
+            <SearchInput v-model="user.email" placeholder="Email qidirish" />
         </div>
         <div class="col-3 ps-3 pe-0">
-            <SearchInput @enter="searchUserToPassword" placeholder="Parol qidirish" />
+            <SearchInput v-model:="user.password" placeholder="Parol qidirish" />
         </div>
         <div class="col-3 ps-3 pe-0">
-            <SearchInputDate placeholder="So’ngi faollikni qidirish" @change="searchUserToUpdateAt"/>
+            <SearchInputDate @update:model-value="updateDate"/>
             <!-- <SearchInput input-type="date" placeholder="So’ngi faollikni qidirish" /> -->
         </div>
     </div>

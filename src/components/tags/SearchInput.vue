@@ -9,20 +9,13 @@ defineProps({
     inputType: {
         type: String,
         default: "text"
-    }
+    },
+    modalValue: String
 })
 
 const valueInput = ref('')
 
-const emit = defineEmits(['enter'])
-
-const pushValue = () => {
-    if(valueInput.value?.trim()){
-        emit('enter', valueInput.value?.trim())
-        valueInput.value = ''
-    }
-}
-
+defineEmits(['update:modelValue'])
 
 
 </script>
@@ -42,8 +35,7 @@ const pushValue = () => {
                          1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
             </svg>
         </span>
-        <input v-model="valueInput"
-               @keyup.enter="pushValue"
+        <input @input="$emit('update:modelValue', $event.target.value)"
                :type="inputType"
                class="form-control rounded-0 border border-0 fontsize12px" 
                :placeholder="placeholder">
@@ -63,5 +55,7 @@ const pushValue = () => {
     .input-group:focus-within {
         border: 2px solid #86b7fe;
         box-shadow: 0 0 0 0.1rem rgb(143, 178, 227);
-}
+    }
+
+    
 </style>
