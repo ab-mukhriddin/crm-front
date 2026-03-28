@@ -13,6 +13,7 @@ function getOut(){
 </script>
 
 <template>
+    <Teleport to="body">
     <div 
         class="modal fade" 
         id="settingsModal" 
@@ -50,6 +51,7 @@ function getOut(){
             </div>
         </div>
     </div>
+    </Teleport>
 </template>
 <style scoped>
 

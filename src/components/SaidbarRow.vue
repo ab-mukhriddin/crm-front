@@ -21,7 +21,7 @@ const toggleMenu = () => {
 </script>
 
 <template>
-    <div class="sidebar d-flex flex-column vh-100 shadow"
+    <div class="sidebar d-flex flex-column vh-100"
          :class="{ collapsed: !isCollapsed }" 
          style="background-color: #fff;">
                 <div class="navbar-brand border-bottom py-3"

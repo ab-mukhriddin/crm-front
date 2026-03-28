@@ -373,7 +373,7 @@ watch([() => startDate.value, () => endDate.value], ([newStartDate, newEndDate])
 .calendar {
   position: absolute;  
   top: 100%;           
-  left: -50%;
+  right: 10%;
   z-index: 1000;      
   background: white;
   width: 100%;
