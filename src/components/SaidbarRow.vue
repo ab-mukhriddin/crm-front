@@ -38,12 +38,17 @@ const toggleMenu = () => {
                          alt="..." 
                          style="width:46px; height:46px; object-fit:cover;">
                     <div v-if="isCollapsed" class="ms-3">
+                        <div class="">
                         <span class="d-inline-block text-truncate fontsize14px poppins-medium" style="max-width: 130px;">
                             {{iAm.givenName}}
                         </span>
+                        </div>
+                        <div>
+                                
                         <span class="d-inline-block text-truncate text-muted fontsize11px" style="max-width: 130px;"> 
                             {{iAm.email}}
                         </span>
+                        </div>
                     </div>
                 </div>
                 <!-- Navigatsiya -->
