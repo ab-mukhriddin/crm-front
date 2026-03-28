@@ -6,8 +6,10 @@ import { useFetchCompanies } from '@/stores/comany/getCompanies.js';
 import { useUpdateClient } from '@/stores/client/updateClient.js';
 import AllertModal from '../AllertModal.vue';
 import { useFetchClients } from '@/stores/client/getClients.js';
+import AllertErrorModal from '../AllertErrorModal.vue';
 
 const modalOpen = ref(null)
+const errorModalOpen = ref(null)
 
 const { clientData } = defineProps({
         clientData: {
@@ -45,6 +47,9 @@ function update(){
         modalOpen.value.openModal()
         useFetchClients().getClients()
     })
+    .catch(() => {
+        errorModalOpen.value.openModalError()
+    })
     
 }
 
@@ -64,7 +69,7 @@ function update(){
                     <h1 class="modal-title poppins-semibold" 
                         id="staticBackdropLabel"
                         style="font-size: 13px; color: #171717;">
-                        Kampaniya ma'lumotlarini kriting
+                        Mijoz ma'lumotlarini kriting
                     </h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -88,7 +93,8 @@ function update(){
             </div>
         </div>
     </div>
-    <AllertModal ref="modalOpen" message="Ma’lumotlat muaffaqiyatli o’zgartirildi" />
+    <AllertModal ref="modalOpen" message="Ma’lumotlar muaffaqiyatli o’zgartirildi" />
+    <AllertErrorModal ref="errorModalOpen" message="Ma’lumotlarni o’zgartirishda xatolik yuz berdi"/>
 </template>
 
 <style>

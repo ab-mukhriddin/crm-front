@@ -4,8 +4,10 @@ import FormInput from '../../tags/FormInput.vue';
 import { useUpdateCompany } from '@/stores/comany/updateCompany.js';
 import AllertModal from '../AllertModal.vue';
 import { useFetchCompanies } from '@/stores/comany/getCompanies.js';
+import AllertErrorModal from '../AllertErrorModal.vue';
 
 const modalOpen =ref(null)
+const errorModalOpen = ref(null)
 
 const {companyDate} = defineProps({
     companyDate: {
@@ -34,6 +36,9 @@ function update(){
         modalOpen.value.openModal()
         useFetchCompanies().companiesGet()
     })
+    .catch(() => {
+        errorModalOpen.value.openModalError()
+    })
 }
 
 
@@ -51,13 +56,13 @@ function update(){
                     <h1 class="modal-title poppins-semibold"
                         style="font-size: 13px; color: #171717;"
                         >
-                        Kampaniya ma'lumotlarini kriting
+                        Kompaniya ma'lumotlarini kriting
                     </h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <FormInput v-model="company.name" 
-                               label-name="Kampaniya nomi*" />
+                               label-name="Kompaniya nomi*" />
                     <FormInput v-model="company.email" 
                                label-name="Email*" />
                     <FormInput v-model="company.password" 
@@ -73,6 +78,7 @@ function update(){
         </div>
     </div>
     <AllertModal ref="modalOpen" message="Ma’lumotlat muaffaqiyatli o’zgartirildi" />
+    <AllertErrorModal ref="errorModalOpen" message="Ma’lumotlarni o’zgartirishda xatolik yuz berdi" />
 </template>
 
 <style>

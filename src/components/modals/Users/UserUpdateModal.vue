@@ -3,10 +3,13 @@ import { reactive, ref, watch } from 'vue';
 import FormInput from '../../tags/FormInput.vue';
 import { useUpdateUser } from '@/stores/user/updateUser.js';
 import AllertModal from '../AllertModal.vue';
-import { useFetchClients } from '@/stores/client/getClients';
 import { useFetchUsers } from '@/stores/user/getUsers';
+import AllertErrorModal from '../AllertErrorModal.vue';
 
 const modalOpen = ref(null)
+const errorModalOpen = ref(null)
+const usersStore = useFetchUsers()
+
 const user = reactive({
     givenName: '',
     email: '',
@@ -30,11 +33,11 @@ watch(() => userData, (newUser) => {
 function update(){
     useUpdateUser().updateUser(user, userData.id)
     .then(() => {
-        if(modalOpen.value){
-            modalOpen.value.openModal()
-        }
-        useFetchUsers().usersGet()
-
+        usersStore.usersGet()
+        modalOpen.value.openModal()
+    })
+    .catch(() => {
+        errorModalOpen.value.openModalError()
     })
 }
 
@@ -72,6 +75,7 @@ function update(){
         </div>
     </div>
     <AllertModal ref="modalOpen" message="Ma’lumotlat muaffaqiyatli o’zgartirildi" />
+    <AllertErrorModal ref="errorModalOpen" message="Ma’lumotlarni o’zgartirishda xatolik yuz berdi" />
 </template>
 
 <style>
